@@ -57,3 +57,7 @@ Mac 睡眠或关机时采集暂停。重新打开后会更新当前公开资料�
 .venv/bin/python -m unittest discover -s tests
 .venv/bin/python -m unittest discover -s ops
 ```
+
+变更历史见 [CHANGELOG.md](CHANGELOG.md)。提交改动前请阅读 [CONTRIBUTING.md](CONTRIBUTING.md)，了解隔离数据和验证要求。界面与功能组织参考了同类本机财务项目，记录在 [DESIGN_REFERENCES.md](DESIGN_REFERENCES.md)；只借鉴说明和使用体验，没有复制其代码或素材。
+
+报告问题时，请通过 [GitHub Issues](https://github.com/michalflowers245-alt/hk-stock-activity-ledger/issues) 提供系统版本、复现步骤和已脱敏日志。不要上传数据库、账户流水、银行结单、个人凭证或浏览器登录状态。
