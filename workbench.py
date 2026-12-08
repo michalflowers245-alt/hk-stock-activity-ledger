@@ -121,7 +121,8 @@ class Handler(BaseHTTPRequestHandler):
 
     def serve_static(self, path):
         files = {"/": "index.html", "/index.html": "index.html", "/style.css": "style.css",
-                 "/app.js": "app.js", "/static/style.css": "style.css", "/static/app.js": "app.js"}
+                 "/app.js": "app.js", "/static/style.css": "style.css", "/static/app.js": "app.js",
+                 "/static/favicon.svg": "favicon.svg"}
         if path not in files:
             return self.fail(404, "页面不存在。")
         filename = STATIC / files[path]

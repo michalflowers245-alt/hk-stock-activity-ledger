@@ -42,6 +42,12 @@ class RouteTests(unittest.TestCase):
         with response:
             return response.status, json.load(response)
 
+    def test_local_favicon_is_served(self):
+        with urlopen(self.base + "/static/favicon.svg", timeout=5) as response:
+            self.assertEqual(response.status, 200)
+            self.assertIn("image/svg+xml", response.headers.get("Content-Type", ""))
+            self.assertTrue(response.read().startswith(b"<svg "))
+
     def test_v2_routes_persist_full_workflow_and_protect_put(self):
         status, _ = self.request("/api/budget", {"amount": 20000}, "PUT", {"Origin": "https://evil.example"})
         self.assertEqual(status, 403)
